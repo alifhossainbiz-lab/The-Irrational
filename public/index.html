@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Irrational: mathematics notes and tutorials</title>
+  <meta name="description" content="Lecture notes and tutorials for university mathematics: real analysis, algebra, topology, calculus and many more branches.">
+  <meta name="theme-color" content="#07090F">
+  <meta property="og:title" content="The Irrational">
+  <meta property="og:description" content="Endless decimals, airtight logic. Lecture notes and tutorials for university mathematics.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#library">Skip to the library</a>
+
+  <header class="site-header">
+    <a class="brand" href="#hero">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22l5-3 7 15L25 6h12"/></svg>
+      <span>The Irrational</span>
+      <small>Mathematics</small>
+    </a>
+    <button type="button" id="menu-toggle" class="button small menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main menu">
+      <a href="#library">Library</a>
+      <a href="#proof">The √2 proof</a>
+      <button type="button" class="button small" data-manager="list">Content manager</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="data-error" class="data-error" role="alert" hidden><code>data/initial-content.js</code> could not be read. A comma or quotation mark is probably missing. Fix the file and refresh the page.</p>
+
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Endless decimals, airtight logic.</h1>
+          <p>From the infinite decimals of irrational numbers to limits, and from there to manifolds. Lecture notes and tutorials for university mathematics, with every step proved.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#library">Browse the library</a>
+            <button type="button" class="button" data-manager="form">Add content</button>
+          </div>
+        </div>
+        <div class="hero-figure">
+          <div id="stage" class="stage" tabindex="0" role="img" aria-label="A three-dimensional mathematical figure you can rotate. The arrow keys also rotate it."></div>
+          <div class="scene-controls">
+            <div class="segmented" role="group" aria-label="Choose a figure">
+              <button type="button" data-kind="torus" aria-pressed="true">Torus</button>
+              <button type="button" data-kind="lorenz" aria-pressed="false">Lorenz</button>
+              <button type="button" data-kind="icosahedron" aria-pressed="false">Icosahedron</button>
+            </div>
+            <div id="slope-row" class="segmented slopes" role="group" aria-label="Choose the slope of the line">
+              <button type="button" data-slope="3/2" aria-pressed="false">3/2</button>
+              <button type="button" data-slope="7/5" aria-pressed="false">7/5</button>
+              <button type="button" data-slope="sqrt2" aria-pressed="true">√2</button>
+              <button type="button" data-slope="phi" aria-pressed="false">φ</button>
+              <button type="button" data-slope="pi" aria-pressed="false">π</button>
+              <button type="button" data-slope="e" aria-pressed="false">e</button>
+            </div>
+            <button type="button" id="motion-toggle" class="button small">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="icon-play" d="M4 2.5v11l9-5.5z"/></svg>
+              <span>Pause motion</span>
+            </button>
+          </div>
+          <p id="scene-caption" class="scene-caption" aria-live="polite"></p>
+        </div>
+      </div>
+      <p id="digits" class="digits"></p>
+    </section>
+
+    <section id="library" class="library" aria-labelledby="library-title">
+      <div class="section-head">
+        <h2 id="library-title">Library</h2>
+        <button type="button" class="button" data-manager="form">Add new</button>
+      </div>
+      <div class="toolbar">
+        <div class="segmented tabs" role="group" aria-label="Content type">
+          <button type="button" data-tab="all" aria-pressed="true">All <b></b></button>
+          <button type="button" data-tab="pdf" aria-pressed="false">PDF notes <b></b></button>
+          <button type="button" data-tab="video" aria-pressed="false">Tutorials <b></b></button>
+        </div>
+        <label class="search">
+          <span class="visually-hidden">Search the library</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+          <input id="search" type="search" placeholder="Search by topic, theorem or word" autocomplete="off">
+        </label>
+        <label class="branch-select"><span class="visually-hidden">Choose a branch</span><select id="branch-select"></select></label>
+        <label class="sort"><span class="visually-hidden">Sort order</span>
+          <select id="sort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="title">By title</option>
+          </select>
+        </label>
+      </div>
+      <div class="library-grid">
+        <nav class="branches" aria-label="Branches of mathematics"><ul id="branch-list"></ul></nav>
+        <div>
+          <p id="result-summary" class="result-summary" aria-live="polite"></p>
+          <div id="results"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" class="proof" aria-labelledby="proof-title">
+      <div class="proof-text">
+        <h2 id="proof-title">Why √2 cannot be a fraction</h2>
+        <p class="lead">The site takes its name from this proof. It has only four steps and is more than two thousand years old.</p>
+        <ol class="steps">
+          <li data-rich>Suppose $\sqrt{2}$ is rational. Then $\sqrt{2} = \dfrac{p}{q}$, where $p, q \in \mathbb{Z}$, $q \neq 0$ and $\gcd(p, q) = 1$.</li>
+          <li data-rich>Squaring both sides gives $p^2 = 2q^2$. So $p^2$ is even, and therefore $p$ is even too.</li>
+          <li data-rich>Substituting $p = 2k$ gives $4k^2 = 2q^2$, that is, $q^2 = 2k^2$. So $q$ is even.</li>
+          <li data-rich>Then $2$ divides both $p$ and $q$, yet $\gcd(p, q) = 1$. This contradiction shows that $\sqrt{2} \notin \mathbb{Q}$. $\blacksquare$</li>
+        </ol>
+      </div>
+      <div class="proof-lab">
+        <h3>Try to hit zero</h3>
+        <p data-rich>For each denominator $q$, the dot shows how far $q\sqrt{2}$ is from the nearest whole number. If any fraction were equal to $\sqrt{2}$, its dot would land exactly on the $0$ line.</p>
+        <svg id="sqrt2-chart" viewBox="0 0 640 280" role="img" aria-label="Distance from q√2 to the nearest whole number, for denominators 1 to 200. No point reaches zero."></svg>
+        <label class="slider"><span data-rich>Denominator $q$</span><input id="sqrt2-q" type="range" min="1" max="200" value="70"></label>
+        <dl id="sqrt2-readout" class="readout"></dl>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="viewer-title"></h2>
+        <p id="viewer-subtitle"></p>
+      </div>
+      <button type="button" class="button small" data-close>Close</button>
+    </div>
+    <div class="viewer-body">
+      <div id="viewer-screen" class="viewer-screen"></div>
+      <div id="viewer-details" class="viewer-details"></div>
+    </div>
+  </dialog>
+
+  <dialog id="manager" class="manager" aria-labelledby="manager-title">
+    <div class="dialog-head">
+      <h2 id="manager-title">Content manager</h2>
+      <button type="button" class="button small" data-close>Close</button>
+    </div>
+    <div class="segmented manager-tabs" role="group" aria-label="Manager sections">
+      <button type="button" data-panel="list" aria-pressed="true">List</button>
+      <button type="button" data-panel="form" aria-pressed="false">Add and edit</button>
+      <button type="button" data-panel="data" aria-pressed="false">Data and backup</button>
+    </div>
+    <div class="panels">
+      <div id="panel-list" class="panel"></div>
+
+      <div id="panel-form" class="panel" hidden>
+        <form id="item-form" data-type="pdf" novalidate>
+          <div class="form-head">
+            <h3 id="form-heading">New content</h3>
+            <button type="button" id="form-new" class="link-button" hidden>Stop editing and add new</button>
+          </div>
+          <fieldset class="type-choice">
+            <legend class="visually-hidden">Content type</legend>
+            <label data-type="pdf"><input type="radio" name="type" value="pdf" checked><span>PDF note</span></label>
+            <label data-type="video"><input type="radio" name="type" value="video"><span>Tutorial</span></label>
+          </fieldset>
+
+          <div class="file-pick">
+            <label class="button"><input type="file" name="file"><span id="file-label">Choose a PDF file</span></label>
+            <p id="file-status" class="hint" aria-live="polite"></p>
+          </div>
+
+          <label class="field"><span>File path or link</span>
+            <input name="source" type="text" class="mono" autocomplete="off" aria-describedby="source-hint">
+            <small id="source-hint"></small><em data-error="source"></em></label>
+          <label class="field"><span>Title *</span>
+            <input name="title" type="text" maxlength="300" required><em data-error="title"></em></label>
+          <label class="field"><span>Subtitle</span>
+            <input name="subtitle" type="text" maxlength="300"></label>
+          <div class="field-row">
+            <label class="field"><span>Branch *</span><select name="branch" required></select><em data-error="branch"></em></label>
+            <label class="field"><span>Date</span><input name="date" type="date"></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Semester</span><input name="semester" type="text" placeholder="Semester 3"></label>
+            <label class="field for-pdf"><span>Pages</span><input name="pages" type="text" inputmode="numeric" placeholder="18"><em data-error="pages"></em></label>
+            <label class="field for-video"><span>Length (minutes:seconds)</span><input name="duration" type="text" placeholder="12:30"><em data-error="duration"></em></label>
+          </div>
+          <label class="field"><span>Summary</span>
+            <textarea name="summary" rows="3"></textarea>
+            <small>Write maths between dollar signs: <code>$\sqrt{2} \notin \mathbb{Q}$</code></small>
+            <output data-preview="summary"></output></label>
+          <label class="field for-pdf"><span>Key theorems (one per line)</span>
+            <textarea name="theorems" rows="3"></textarea>
+            <output data-preview="theorems"></output></label>
+          <label class="field for-video"><span>Timestamps (one time and topic per line)</span>
+            <textarea name="timestamps" rows="4" placeholder="00:00 Introduction&#10;02:15 Definition of a limit"></textarea><em data-error="timestamps"></em></label>
+          <label class="field for-video"><span>Narration and visual notes</span>
+            <textarea name="notes" rows="3"></textarea>
+            <output data-preview="notes"></output></label>
+          <fieldset class="field for-video"><legend>Related PDF notes</legend><div id="link-options"></div></fieldset>
+          <label class="field"><span>Tags (separate with commas)</span>
+            <input name="tags" type="text" placeholder="limit, epsilon, convergence"></label>
+          <div class="form-foot"><button type="submit" id="form-submit" class="button button-primary">Add to library</button></div>
+        </form>
+      </div>
+
+      <div id="panel-data" class="panel" hidden>
+        <section>
+          <h3>Publish permanently</h3>
+          <p id="change-status"></p>
+          <ol class="publish-steps">
+            <li>Download <code>initial-content.js</code> with the button below.</li>
+            <li>Use it to replace the old file in the project's <code>data/</code> folder.</li>
+            <li>Put new PDFs in <code>assets/pdfs/</code> and tutorial files in <code>assets/videos/</code>, then upload the site again.</li>
+          </ol>
+          <div class="actions"><button type="button" id="export-js" class="button button-primary">Download initial-content.js</button></div>
+        </section>
+        <section>
+          <h3>JSON backup</h3>
+          <p>Use JSON to continue on another computer or to keep a copy. It holds only the details, not the PDF or tutorial files.</p>
+          <div class="actions">
+            <button type="button" id="export-json" class="button">Download JSON</button>
+            <label class="button"><input type="file" id="import-file" accept="application/json,.json"><span>Import JSON</span></label>
+          </div>
+          <fieldset class="import-mode">
+            <legend>When importing</legend>
+            <label class="check"><input type="radio" name="import-mode" value="merge" checked><span>Merge with the current content</span></label>
+            <label class="check"><input type="radio" name="import-mode" value="replace"><span>Replace all current content</span></label>
+          </fieldset>
+          <p id="import-status" class="hint" aria-live="polite"></p>
+        </section>
+        <section>
+          <h3>File status</h3>
+          <div id="file-check"></div>
+        </section>
+        <section>
+          <h3>Discard browser changes</h3>
+          <p>Everything added, edited or deleted in this browser will be undone. Content in the permanent file stays as it is.</p>
+          <div class="actions"><button type="button" id="reset-local" class="button danger">Discard all changes</button></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="data-error">Turn on JavaScript in your browser to see the library.</p></noscript>
+
+  <script src="data/initial-content.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script>
+    // Browsers block ES modules on file://, so a double-clicked index.html uses
+    // the prebuilt single-file version of the same code.
+    (function () {
+      var script = document.createElement("script");
+      if (location.protocol === "file:") script.src = "js/app.file.js";
+      else { script.type = "module"; script.src = "js/app.js"; }
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>
